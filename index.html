@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CESIA'S CONVERTER PAGE</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #0f3d2e, #1f6f54);
+    margin: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+.container {
+    background: white;
+    padding: 30px;
+    border-radius: 15px;
+    width: 420px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+}
+
+h1 {
+    text-align: center;
+    color: #1f6f54;
+}
+
+label {
+    font-weight: bold;
+    color: #0f3d2e;
+    font-size: 14px;
+}
+
+input {
+    width: 100%;
+    padding: 10px;
+    margin: 5px 0 15px 0;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+}
+
+button {
+    width: 100%;
+    padding: 12px;
+    background: #1f6f54;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+button:hover {
+    background: #14543f;
+}
+
+.result {
+    margin-top: 15px;
+    word-break: break-all;
+    font-size: 13px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+<h1>💚 CESIA'S CONVERTER PAGE</h1>
+
+<label>Affiliate ID</label>
+<input type="text" id="affiliateID" placeholder="6141792475">
+
+<label>Referral Code</label>
+<input type="text" id="refCode" placeholder="T4UU3">
+
+<label>Search Keyword (Optional)</label>
+<input type="text" id="keyword" placeholder="BJL6R">
+
+<button onclick="generateArkLink()">Generate ARK Link</button>
+
+<div class="result" id="result"></div>
+</div>
+
+<script>
+function generateArkLink() {
+
+    let affiliateID = document.getElementById("affiliateID").value.trim();
+    let refCode = document.getElementById("refCode").value.trim();
+    let keyword = document.getElementById("keyword").value.trim();
+
+    if (!affiliateID || !refCode) {
+        alert("Affiliate ID and Ref Code are required.");
+        return;
+    }
+
+    let baseURL = "https://m.shein.com/ph/ark/10131";
+
+    let finalLink = baseURL +
+        "?scene=1" +
+        "&ad_type=KOC" +
+        "&language=en" +
+        "&siteuid=mph" +
+        "&campaign=picklist" +
+        "&koc_id=" + affiliateID +
+        "&affiliateID=" + affiliateID +
+        "&url_from=affiliate_koc_" + affiliateID +
+        "&ref=" + refCode +
+        (keyword ? "&search_words=" + encodeURIComponent(keyword) : "");
+
+    document.getElementById("result").innerHTML =
+        "<b>Generated ARK Link:</b><br><a href='" + finalLink + "' target='_blank'>" +
+        finalLink + "</a>";
+}
+</script>
+
+</body>
+</html>
